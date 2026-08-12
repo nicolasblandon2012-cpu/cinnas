@@ -6,11 +6,9 @@ const {
     ButtonStyle
 } = require("discord.js");
 
-const commands =
-    require("./commands");
+const commands = require("./commands");
 
-const PREFIX =
-    process.env.PREFIX || ".";
+const PREFIX = process.env.PREFIX || ".";
 
 // ─────────────────────────────────────
 // EMOJIS
@@ -84,9 +82,7 @@ const categoryDescriptions = {
 // ─────────────────────────────────────
 
 function getCategory(category) {
-
     return commands[category] || [];
-
 }
 
 // ─────────────────────────────────────
@@ -94,18 +90,14 @@ function getCategory(category) {
 // ─────────────────────────────────────
 
 function createMainEmbed() {
-
     return new EmbedBuilder()
         .setDescription(
             `${EMOJIS.blade} **cinna commands**\n\n` +
-
             `${EMOJIS.heart} hello! i'm **cinna**, your all-in-one ` +
             `server assistant.\n\n` +
-
             `${EMOJIS.exclamation} select a category below ` +
             `to view its available commands.`
         );
-
 }
 
 // ─────────────────────────────────────
@@ -113,9 +105,7 @@ function createMainEmbed() {
 // ─────────────────────────────────────
 
 function createCategoryEmbed(category) {
-
-    const list =
-        getCategory(category);
+    const list = getCategory(category);
 
     const name =
         categoryNames[category] || category;
@@ -132,36 +122,24 @@ function createCategoryEmbed(category) {
         `${EMOJIS.heart} ${categoryDescription}.\n\n`;
 
     if (!list.length) {
-
         description +=
             `${EMOJIS.exclamation} no commands available.`;
-
     } else {
-
         for (const [command, usage] of list) {
-
             description +=
                 `\`${command}\` — ${usage}\n`;
-
         }
-
     }
 
-    // ─────────────────────────
-    // Discord embed limit
-    // ─────────────────────────
-
+    // Discord embed description limit
     if (description.length > 4096) {
-
         description =
             description.slice(0, 4080) +
             "\n\n...";
-
     }
 
     return new EmbedBuilder()
         .setDescription(description);
-
 }
 
 // ─────────────────────────────────────
@@ -169,29 +147,37 @@ function createCategoryEmbed(category) {
 // ─────────────────────────────────────
 
 function createHelpMenu() {
-
     const options = [];
 
-    for (
-        const [category, list]
-        of Object.entries(commands)
-    ) {
+    // Orden específico del help
+    const categoryOrder = [
+        "ticket",
+        "messaging",
+        "users",
+        "notes",
+        "moderation",
+        "massModeration",
+        "jails",
+        "channels",
+        "server",
+        "utilities",
+        "fun"
+    ];
 
-        if (
-            !list ||
-            !list.length
-        ) {
+    for (const category of categoryOrder) {
+        const list = commands[category];
+
+        // No mostrar categorías vacías
+        if (!Array.isArray(list) || list.length === 0) {
             continue;
         }
 
         options.push({
-
             label:
                 categoryNames[category] ||
                 category,
 
-            value:
-                category,
+            value: category,
 
             description:
                 categoryDescriptions[category] ||
@@ -200,20 +186,13 @@ function createHelpMenu() {
             emoji:
                 categoryEmojis[category] ||
                 EMOJIS.card
-
         });
-
     }
 
     return new StringSelectMenuBuilder()
-        .setCustomId(
-            "cinna_help_category"
-        )
-        .setPlaceholder(
-            "select a category..."
-        )
+        .setCustomId("cinna_help_category")
+        .setPlaceholder("select a category...")
         .addOptions(options);
-
 }
 
 // ─────────────────────────────────────
@@ -221,42 +200,26 @@ function createHelpMenu() {
 // ─────────────────────────────────────
 
 function createBackButton() {
-
     return new ButtonBuilder()
-        .setCustomId(
-            "cinna_help_back"
-        )
+        .setCustomId("cinna_help_back")
         .setLabel("back")
-        .setEmoji(
-            EMOJIS.blade
-        )
-        .setStyle(
-            ButtonStyle.Secondary
-        );
-
+        .setEmoji(EMOJIS.blade)
+        .setStyle(ButtonStyle.Secondary);
 }
 
 // ─────────────────────────────────────
 // CREATE HELP COMPONENTS
 // ─────────────────────────────────────
 
-function createHelpComponents(
-    showBack = false
-) {
-
-    const menu =
-        createHelpMenu();
+function createHelpComponents(showBack = false) {
+    const menu = createHelpMenu();
 
     const menuRow =
         new ActionRowBuilder()
             .addComponents(menu);
 
     if (!showBack) {
-
-        return [
-            menuRow
-        ];
-
+        return [menuRow];
     }
 
     const backRow =
@@ -269,7 +232,6 @@ function createHelpComponents(
         menuRow,
         backRow
     ];
-
 }
 
 // ─────────────────────────────────────
@@ -277,9 +239,7 @@ function createHelpComponents(
 // ─────────────────────────────────────
 
 function createHelpEmbed() {
-
     return createMainEmbed();
-
 }
 
 // ─────────────────────────────────────
@@ -287,7 +247,6 @@ function createHelpEmbed() {
 // ─────────────────────────────────────
 
 async function handleHelp(message) {
-
     if (message.author.bot) {
         return false;
     }
@@ -301,33 +260,26 @@ async function handleHelp(message) {
         content !== `${PREFIX}help` &&
         content !== `${PREFIX}h`
     ) {
-
         return false;
-
     }
 
     await message.reply({
-
         embeds: [
             createMainEmbed()
         ],
 
         components:
             createHelpComponents(false)
-
     });
 
     return true;
-
 }
 
 // ─────────────────────────────────────
 // HANDLE HELP INTERACTIONS
 // ─────────────────────────────────────
 
-async function handleHelpInteraction(
-    interaction
-) {
+async function handleHelpInteraction(interaction) {
 
     // ─────────────────────────
     // DROPDOWN
@@ -338,25 +290,30 @@ async function handleHelpInteraction(
         interaction.customId ===
             "cinna_help_category"
     ) {
-
         const category =
             interaction.values[0];
 
-        await interaction.update({
+        // Make sure the selected category exists
+        if (!commands[category]) {
+            await interaction.reply({
+                content:
+                    "That help category doesn't exist.",
+                ephemeral: true
+            });
 
+            return true;
+        }
+
+        await interaction.update({
             embeds: [
-                createCategoryEmbed(
-                    category
-                )
+                createCategoryEmbed(category)
             ],
 
             components:
                 createHelpComponents(true)
-
         });
 
         return true;
-
     }
 
     // ─────────────────────────
@@ -368,24 +325,19 @@ async function handleHelpInteraction(
         interaction.customId ===
             "cinna_help_back"
     ) {
-
         await interaction.update({
-
             embeds: [
                 createMainEmbed()
             ],
 
             components:
                 createHelpComponents(false)
-
         });
 
         return true;
-
     }
 
     return false;
-
 }
 
 // ─────────────────────────────────────
