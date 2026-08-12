@@ -1,0 +1,33 @@
+MODMAIL TRANSCRIPT
+Channel: mm-ninipies
+Created: 2026-08-12T10:06:17.759Z
+────────────────────────
+[2026-08-12T10:05:57.975Z] cinnita ( 〃▽〃)#6878 (1535930778800758944): <@&1532696712257470595>
+  EMBED: <@1532391190668906659> has opened a ticket <a:1h_card:1536099389657976925>
+
+<:1h_z_0:1536099399652999279> dont ghost the ticket.
+<:1h_z_1:1536099402895073443> any questions ping hmod+
+<:1h_z_2:1536099405004939407> member ghost ticket = bot warn
+<:1h_z_3:1536099408184352868> if the member doesnt answer within 10h close.
+
+-# > run `.close` to close ticket and delete it.
+[2026-08-12T10:05:58.380Z] cinnita ( 〃▽〃)#6878 (1535930778800758944): [embed / attachment / no text]
+  EMBED: Hu
+[2026-08-12T10:06:11.055Z] ninipies (1532391190668906659): .claim
+[2026-08-12T10:06:11.313Z] cinnita ( 〃▽〃)#6878 (1535930778800758944): [embed / attachment / no text]
+  EMBED: <a:01_wand:1536090669607817229> succesfully claimed the ticket by <@1532391190668906659>
+[2026-08-12T10:06:13.388Z] ninipies (1532391190668906659): .staffstats
+[2026-08-12T10:06:13.607Z] cinnita ( 〃▽〃)#6878 (1535930778800758944): [embed / attachment / no text]
+  EMBED: <a:01_wand:1536090669607817229> **staff statistics**
+
+**1.** <@1532391190668906659> — 1 claimed
+[2026-08-12T10:06:14.833Z] ninipies (1532391190668906659): .stats
+[2026-08-12T10:06:15.131Z] cinnita ( 〃▽〃)#6878 (1535930778800758944): [embed / attachment / no text]
+  EMBED: <a:s4_ribbon:1536105740396400641> **modmail statistics**
+
+tickets opened : **1**
+tickets closed : **0**
+active tickets : **1**
+member messages : **1**
+staff messages : **0**
+[2026-08-12T10:06:17.932Z] ninipies (1532391190668906659): .close
