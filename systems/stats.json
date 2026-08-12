@@ -1,0 +1,13 @@
+{
+  "opened": 3,
+  "closed": 4,
+  "messages": 5,
+  "staffMessages": 3,
+  "staff": {
+    "1532391190668906659": {
+      "messages": 3,
+      "claimed": 2,
+      "closed": 4
+    }
+  }
+}
